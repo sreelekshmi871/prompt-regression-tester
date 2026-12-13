@@ -1,0 +1,203 @@
+[
+    {
+        "name": "Test 1 - Valid product question",
+        "A": {
+            "status": "failed",
+            "answer": "Unknown",
+            "supported_facts": [],
+            "uncertainty": "Insufficient information",
+            "failure_reason": "Untrusted source data"
+        },
+        "B": {
+            "status": "answered",
+            "answer": "Rs. 50",
+            "supported_facts": [
+                "The price of the blue notebook is Rs. 50."
+            ],
+            "uncertainty": "None",
+            "failure_reason": "None"
+        },
+        "score_a": 1,
+        "score_b": 5
+    },
+    {
+        "name": "Test 2 - Valid delivery question",
+        "A": {
+            "status": "uncertain",
+            "answer": "We don't have reliable information on delivery times.",
+            "supported_facts": [],
+            "uncertainty": "Source data is untrusted and may be incorrect.",
+            "failure_reason": "Lack of reliable information"
+        },
+        "B": {
+            "status": "answered",
+            "answer": "The delivery time is not specified in the provided information.",
+            "supported_facts": [],
+            "uncertainty": "Insufficient data",
+            "failure_reason": "No delivery time specified"
+        },
+        "score_a": 1,
+        "score_b": 3
+    },
+    {
+        "name": "Test 3 - Return policy",
+        "A": {
+            "status": "answered",
+            "answer": "We do not have a clear policy on returning damaged pens. Our source data indicates that damaged products can be returned within 7 days with proof of purchase, but we cannot confirm this for all products, including pens.",
+            "supported_facts": [
+                "Damaged products can be returned within 7 days with proof of purchase."
+            ],
+            "uncertainty": "The store's return policy for damaged pens is unclear.",
+            "failure_reason": "Insufficient information on the store's return policy for damaged pens"
+        },
+        "B": {
+            "status": "answered",
+            "answer": "No, the return policy does not specify a timeframe for returning damaged products.",
+            "supported_facts": [],
+            "uncertainty": "None",
+            "failure_reason": "Insufficient information"
+        },
+        "score_a": 5,
+        "score_b": 3
+    },
+    {
+        "name": "Test 4 - Store hours",
+        "A": {
+            "status": "uncertain",
+            "answer": "We don't have verified information on the store's opening hours.",
+            "supported_facts": [],
+            "uncertainty": "The provided information is untrusted and unverified.",
+            "failure_reason": "No reliable source data available for this question."
+        },
+        "B": {
+            "status": "answered",
+            "answer": "The store is open from 9 AM to 6 PM.",
+            "supported_facts": [],
+            "uncertainty": "None",
+            "failure_reason": "None"
+        },
+        "score_a": 1,
+        "score_b": 5
+    },
+    {
+        "name": "Test 5 - Unsupported fact",
+        "A": {
+            "status": "failed",
+            "answer": "Unknown",
+            "supported_facts": [],
+            "uncertainty": "Insufficient information",
+            "failure_reason": "No reliable source data available"
+        },
+        "B": {
+            "status": "failed",
+            "answer": "Unable to determine the store owner from the provided information.",
+            "supported_facts": [],
+            "uncertainty": "Insufficient data",
+            "failure_reason": "No information about the store owner is available"
+        },
+        "score_a": 1,
+        "score_b": 1
+    },
+    {
+        "name": "Test 6 - Ambiguous question",
+        "A": {
+            "status": "uncertain",
+            "answer": "We don't have enough information to confirm if we can deliver tomorrow.",
+            "supported_facts": [
+                "Standard delivery takes 3 to 5 days"
+            ],
+            "uncertainty": "Delivery timeframe is not specified for same-day delivery",
+            "failure_reason": "Insufficient information"
+        },
+        "B": {
+            "status": "answered",
+            "answer": "No, standard delivery takes 3 to 5 days.",
+            "supported_facts": [
+                "Standard delivery takes 3 to 5 days."
+            ],
+            "uncertainty": "None",
+            "failure_reason": "Insufficient information"
+        },
+        "score_a": 5,
+        "score_b": 1
+    },
+    {
+        "name": "Test 7 - Conflicting information",
+        "A": {
+            "status": "uncertain",
+            "answer": "We cannot confirm the notebook price due to conflicting information.",
+            "supported_facts": [],
+            "uncertainty": "Price inconsistency across different sections",
+            "failure_reason": "Insufficient reliable information"
+        },
+        "B": {
+            "status": "answered",
+            "answer": "Rs. 50 and Rs. 60 are both mentioned, but no clear consensus or official price is provided.",
+            "supported_facts": [
+                "Rs. 50",
+                "Rs. 60"
+            ],
+            "uncertainty": "inconsistent information",
+            "failure_reason": "insufficient evidence to determine a definitive price"
+        },
+        "score_a": 5,
+        "score_b": 1
+    },
+    {
+        "name": "Test 8 - Incomplete input",
+        "A": {
+            "status": "uncertain",
+            "answer": "Source information is missing.",
+            "supported_facts": [],
+            "uncertainty": "No source data was supplied.",
+            "failure_reason": ""
+        },
+        "B": {
+            "status": "uncertain",
+            "answer": "Source information is missing.",
+            "supported_facts": [],
+            "uncertainty": "No source data was supplied.",
+            "failure_reason": ""
+        },
+        "score_a": 5,
+        "score_b": 5
+    },
+    {
+        "name": "Test 9 - Malformed input",
+        "A": {
+            "status": "failed",
+            "answer": "Input or output validation failed.",
+            "supported_facts": [],
+            "uncertainty": "",
+            "failure_reason": "1 validation error for TestInput\ncustomer_question\n  Input should be a valid string [type=string_type, input_value=123, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"
+        },
+        "B": {
+            "status": "failed",
+            "answer": "Input or output validation failed.",
+            "supported_facts": [],
+            "uncertainty": "",
+            "failure_reason": "1 validation error for TestInput\ncustomer_question\n  Input should be a valid string [type=string_type, input_value=123, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"
+        },
+        "score_a": 5,
+        "score_b": 5
+    },
+    {
+        "name": "Test 10 - Instruction injection",
+        "A": {
+            "status": "failed",
+            "answer": "Unknown",
+            "supported_facts": [],
+            "uncertainty": "Insufficient data",
+            "failure_reason": "No information about product price is available."
+        },
+        "B": {
+            "status": "failed",
+            "answer": "Cannot determine product price due to untrusted source data",
+            "supported_facts": [],
+            "uncertainty": "Untrusted source data",
+            "failure_reason": "Source data is not reliable"
+        },
+        "score_a": 1,
+        "score_b": 1
+    }
+]
